@@ -1,152 +1,161 @@
 <p align="center">
-  <img src="https://www.hyperion-studio.xyz/assets/proximity-chat.png" width="140" alt="Proximity Chat"/>
+  <img src="https://api.iconify.design/solar/city-bold-duotone.svg?color=%233b82f6" width="120" height="120" alt="Distrito Central RP"/>
 </p>
 
-<h1 align="center">Proximity Chat</h1>
+<h1 align="center">Distrito Central RP</h1>
 
 <p align="center">
-  <b>Habla con quien tienes cerca. Nada más. Nada menos.</b><br/>
-  Chat de voz por proximidad con overlay flotante para <b>Emergency Response: Libre County</b>.
-</p>
-
-<p align="center">
-  <a href="https://github.com/AchitoRD/proximity-chat-releases/releases/latest"><img src="https://img.shields.io/github/v/release/AchitoRD/proximity-chat-releases?style=for-the-badge&color=8b5cf6&labelColor=1a1033&label=versi%C3%B3n" alt="Versión"/></a>
-  <a href="https://github.com/AchitoRD/proximity-chat-releases/releases"><img src="https://img.shields.io/github/downloads/AchitoRD/proximity-chat-releases/total?style=for-the-badge&color=a855f7&labelColor=1a1033&label=descargas" alt="Descargas"/></a>
-  <img src="https://img.shields.io/badge/Linux-.deb-7c3aed?style=for-the-badge&logo=linux&logoColor=white&labelColor=1a1033" alt="Linux"/>
-  <img src="https://img.shields.io/badge/Windows-.exe-6d28d9?style=for-the-badge&logo=windows&logoColor=white&labelColor=1a1033" alt="Windows"/>
-  <img src="https://img.shields.io/badge/macOS-.dmg-7c3aed?style=for-the-badge&logo=apple&logoColor=white&labelColor=1a1033" alt="macOS"/>
+  <b>La ciudad, la ley y la sirena. Todo en un solo lugar.</b><br/>
+  Plataforma de la comunidad con <b>frontend Vite</b> y <b>backend Express + PostgreSQL</b>.
 </p>
 
 <p align="center">
-  <a href="https://github.com/AchitoRD/proximity-chat-releases/releases/latest">
-    <img src="https://img.shields.io/badge/%E2%AC%87%20DESCARGAR%20%C3%9ALTIMA%20VERSI%C3%93N-8b5cf6?style=for-the-badge&labelColor=5b21b6" alt="Descargar"/>
-  </a>
+  <img src="https://img.shields.io/badge/Vite-frontend-3b82f6?style=for-the-badge&logo=vite&logoColor=white&labelColor=0f1a33" alt="Vite"/>
+  <img src="https://img.shields.io/badge/Express-API-2563eb?style=for-the-badge&logo=express&logoColor=white&labelColor=0f1a33" alt="Express"/>
+  <img src="https://img.shields.io/badge/PostgreSQL-schema%20distrito-1d4ed8?style=for-the-badge&logo=postgresql&logoColor=white&labelColor=0f1a33" alt="PostgreSQL"/>
+  <img src="https://img.shields.io/badge/Railway-deploy-3b82f6?style=for-the-badge&logo=railway&logoColor=white&labelColor=0f1a33" alt="Railway"/>
+  <img src="https://img.shields.io/badge/Node.js-%E2%89%A5%2018-2563eb?style=for-the-badge&logo=nodedotjs&logoColor=white&labelColor=0f1a33" alt="Node.js"/>
 </p>
 
 <p align="center">
-  <a href="https://www.hyperion-studio.xyz">Web</a> ·
-  <a href="https://www.hyperion-studio.xyz/terminos">Términos</a> ·
-  <a href="https://www.hyperion-studio.xyz/privacidad">Privacidad</a> ·
-  <a href="https://github.com/AchitoRD/proximity-chat-releases/releases">Changelog</a>
+  <a href="#-arrancar">Arrancar</a> ·
+  <a href="#-qué-hay-dentro">Qué hay dentro</a> ·
+  <a href="#-roles-y-accesos">Roles</a> ·
+  <a href="#-verificación-con-roblox">Verificación</a> ·
+  <a href="#-desplegar-en-railway">Railway</a>
 </p>
 
 ---
 
-## <img src="https://api.iconify.design/solar/microphone-3-bold-duotone.svg?color=%238b5cf6" width="28" height="28" align="absmiddle" alt=""/> ¿Qué es?
+## <img src="https://api.iconify.design/solar/rocket-2-bold-duotone.svg?color=%233b82f6" width="28" height="28" align="absmiddle" alt=""/> Arrancar
 
-**Proximity Chat** es una app externa que se sienta sobre tu partida como un overlay y conecta tu voz con los jugadores que tienes cerca en el juego. Te acercas, se escucha. Te alejas, se apaga. Así de simple, como debe ser el roleplay.
+```bash
+npm install
+npm run db:init      # crea el schema "distrito" y el usuario admin
+npm run build
+npm start            # http://localhost:3001
+```
 
-> [!NOTE]
-> Proximity Chat funciona **aparte** de Roblox. No modifica el juego ni cambia nada de tu cliente.
+### <img src="https://api.iconify.design/solar/code-bold-duotone.svg?color=%2360a5fa" width="24" height="24" align="absmiddle" alt=""/> Modo desarrollo
+
+Para trabajar con recarga del frontend, abre dos terminales:
+
+```bash
+npm run dev:api      # API en :3001
+npm run dev          # Vite en :5173 (proxy /api -> :3001)
+```
+
+Entra con **`admin` / `admin1234`**.
+
+> [!WARNING]
+> Cambia esa contraseña en `.env` antes de publicar. Para regenerar el admin, borra su fila de `distrito.users` y vuelve a correr `npm run db:init`.
 
 <br/>
 
-## <img src="https://api.iconify.design/solar/stars-bold-duotone.svg?color=%238b5cf6" width="28" height="28" align="absmiddle" alt=""/> Características
+## <img src="https://api.iconify.design/solar/box-bold-duotone.svg?color=%233b82f6" width="28" height="28" align="absmiddle" alt=""/> Qué hay dentro
 
 <table>
   <tr>
     <td width="33%" valign="top" align="center">
-      <img src="https://api.iconify.design/solar/soundwave-bold-duotone.svg?color=%23a855f7" width="48" height="48" alt=""/>
-      <h3>Voz por proximidad</h3>
-      <p>Solo escuchas a quien está cerca de ti. Inmersión real, sin ruido de fondo de todo el servidor.</p>
+      <img src="https://api.iconify.design/solar/database-bold-duotone.svg?color=%2360a5fa" width="48" height="48" alt=""/>
+      <h3>Base de datos</h3>
+      <p><code>server/schema.sql</code> — todas las tablas viven en el schema <b>distrito</b>, sin chocar con los demás schemas de la base.</p>
     </td>
     <td width="33%" valign="top" align="center">
-      <img src="https://api.iconify.design/solar/layers-bold-duotone.svg?color=%23a855f7" width="48" height="48" alt=""/>
-      <h3>Overlay flotante</h3>
-      <p>Vive encima del juego. Sin alt-tab, sin cambiar de ventana, sin perder el hilo del rol.</p>
+      <img src="https://api.iconify.design/solar/server-bold-duotone.svg?color=%2360a5fa" width="48" height="48" alt=""/>
+      <h3>API REST</h3>
+      <p><code>server/index.js</code> — contraseñas con <b>scrypt + salt</b> (<code>node:crypto</code>) y sesiones con token aleatorio en la tabla <code>sessions</code>.</p>
     </td>
     <td width="33%" valign="top" align="center">
-      <img src="https://api.iconify.design/solar/shield-check-bold-duotone.svg?color=%23a855f7" width="48" height="48" alt=""/>
-      <h3>Identidad verificada</h3>
-      <p>Login con Discord y verificación de tu cuenta de Roblox vía RoVer.</p>
+      <img src="https://api.iconify.design/solar/monitor-bold-duotone.svg?color=%2360a5fa" width="48" height="48" alt=""/>
+      <h3>Cliente</h3>
+      <p><code>src/main.js</code> — login/registro, ciudad (anuncios, ventas, chat), sheriff/PD/médicos, staff y administración.</p>
     </td>
   </tr>
 </table>
 
+- 🎨 `src/style.css`, `index.html` — diseño con componentes de [Uiverse](https://uiverse.io) (créditos en el propio código).
+- 🗂️ `users.profile` (`jsonb`) — datos del expediente que no son registros: nacimiento, ocupación, teléfono, domicilio, vehículos, licencias y notas internas.
+
 <br/>
 
-## <img src="https://api.iconify.design/solar/routing-2-bold-duotone.svg?color=%238b5cf6" width="28" height="28" align="absmiddle" alt=""/> Cómo funciona
+## <img src="https://api.iconify.design/solar/shield-user-bold-duotone.svg?color=%233b82f6" width="28" height="28" align="absmiddle" alt=""/> Roles y accesos
+
+| | Quién | Puede |
+|:-:|---|---|
+| 🧍 | **Civil** | Ciudad (anuncios, ventas, chat general), su perfil y expediente, pagar sus multas |
+| 🚓 | **Cuenta de servicio** | Panel de su departamento: registros, arrestos y multas (sheriff y PD), casos e historial (médicos), y ascender/degradar a su personal si tiene el rango más alto |
+| 🛡️ | **Moderador** | Todo lo civil + publicar anuncios, gestionar roles (civil/moderador), chat de staff y cuentas de servicio |
+| 👑 | **Administrador** | Todo: usuarios, baneos, borrar cuentas, rangos, publicaciones, dashboard y registro de acciones |
+
+> [!NOTE]
+> Los departamentos se abren con una **cuenta de servicio** creada desde *Staff → Ingresar datos* o *Administración → Departamentos*. El admin entra sin cuenta de servicio.
+
+<br/>
+
+## <img src="https://api.iconify.design/solar/verified-check-bold-duotone.svg?color=%233b82f6" width="28" height="28" align="absmiddle" alt=""/> Verificación con Roblox
+
+Al registrarse, la API busca el perfil real en `users.roblox.com` y muestra un código (`RP-XXXX-XXXX`) que el usuario debe pegar en la descripción de su perfil. El servidor vuelve a leer la descripción al crear la cuenta y **rechaza el registro si el código no está**.
 
 ```mermaid
 flowchart LR
-    A([Inicias sesión con Discord]) --> B([RoVer verifica tu Roblox])
-    B --> C([Abres el juego])
-    C --> D([Aparece el overlay])
-    D --> E([Hablas con quien está cerca])
-    style A fill:#5b21b6,stroke:#8b5cf6,color:#fff
-    style B fill:#6d28d9,stroke:#8b5cf6,color:#fff
-    style C fill:#7c3aed,stroke:#a78bfa,color:#fff
-    style D fill:#8b5cf6,stroke:#c4b5fd,color:#fff
-    style E fill:#a855f7,stroke:#d8b4fe,color:#fff
+    A([Ingresas tu usuario de Roblox]) --> B([La API busca tu perfil real])
+    B --> C([Recibes el código RP-XXXX-XXXX])
+    C --> D([Lo pegas en tu descripción])
+    D --> E([El servidor la vuelve a leer])
+    E --> F([Cuenta creada])
+    style A fill:#1e3a8a,stroke:#3b82f6,color:#fff
+    style B fill:#1d4ed8,stroke:#3b82f6,color:#fff
+    style C fill:#2563eb,stroke:#60a5fa,color:#fff
+    style D fill:#3b82f6,stroke:#93c5fd,color:#fff
+    style E fill:#60a5fa,stroke:#bfdbfe,color:#0f1a33
+    style F fill:#93c5fd,stroke:#dbeafe,color:#0f1a33
 ```
+
+> [!CAUTION]
+> Si Roblox no está disponible, puedes poner `ALLOW_UNVERIFIED=1` en `.env` **solo en desarrollo**.
 
 <br/>
 
-## <img src="https://api.iconify.design/solar/download-minimalistic-bold-duotone.svg?color=%238b5cf6" width="28" height="28" align="absmiddle" alt=""/> Descarga
-
-Entra a la **[última release](https://github.com/AchitoRD/proximity-chat-releases/releases/latest)** y baja el instalador de tu sistema:
-
-| | Archivo | Sistema | Estado |
-|:-:|---|---|:-:|
-| <img src="https://api.iconify.design/logos/linux-tux.svg" width="22" alt=""/> | `Proximity.Chat_*_amd64.deb` | Linux (Debian, Ubuntu, Deepin y derivadas) | ✅ Disponible |
-| <img src="https://api.iconify.design/logos/microsoft-windows-icon.svg" width="22" alt=""/> | `Proximity.Chat_*_x64-setup.exe` | Windows 10 / 11 (64 bits) | ✅ Disponible |
-| <img src="https://api.iconify.design/logos/apple.svg" width="22" alt=""/> | `Proximity.Chat_*_universal.dmg` | macOS (Intel y Apple Silicon) | ✅ Disponible |
-
-### <img src="https://api.iconify.design/solar/terminal-bold-duotone.svg?color=%23a855f7" width="24" height="24" align="absmiddle" alt=""/> Instalación en Linux
-
-```bash
-sudo dpkg -i "Proximity.Chat_1.0.3_amd64.deb"
-```
-
-> [!TIP]
-> Si `dpkg` reporta dependencias faltantes, ejecuta:
-> ```bash
-> sudo apt-get install -f
-> ```
-
-### <img src="https://api.iconify.design/solar/desktop-bold-duotone.svg?color=%23a855f7" width="24" height="24" align="absmiddle" alt=""/> Instalación en Windows
-
-Abre el `*-x64-setup.exe` y sigue el asistente. Si Windows SmartScreen avisa que la app no es conocida, haz clic en **Más información → Ejecutar de todos modos**.
-
-### <img src="https://api.iconify.design/solar/laptop-bold-duotone.svg?color=%23a855f7" width="24" height="24" align="absmiddle" alt=""/> Instalación en macOS
-
-Abre el `*.dmg`, arrastra **Proximity Chat** a **Aplicaciones** y lánzala. Al abrirlo la primera vez, **clic derecho → Abrir** (la app aún no tiene certificado de Apple).
-
-<br/>
-
-## <img src="https://api.iconify.design/solar/rocket-2-bold-duotone.svg?color=%238b5cf6" width="28" height="28" align="absmiddle" alt=""/> Primeros pasos
+## <img src="https://api.iconify.design/solar/cloud-upload-bold-duotone.svg?color=%233b82f6" width="28" height="28" align="absmiddle" alt=""/> Desplegar en Railway
 
 <table>
   <tr>
-    <td align="center" width="25%"><h1>1</h1><b>Instala</b><br/>la app desde la release</td>
-    <td align="center" width="25%"><h1>2</h1><b>Inicia sesión</b><br/>con tu cuenta de Discord</td>
-    <td align="center" width="25%"><h1>3</h1><b>Verifica</b><br/>tu identidad de Roblox con RoVer</td>
-    <td align="center" width="25%"><h1>4</h1><b>Juega</b><br/>y habla con los que tengas cerca</td>
+    <td align="center" width="25%"><h1>1</h1><b>Crea</b><br/>el proyecto y añade el plugin <b>PostgreSQL</b></td>
+    <td align="center" width="25%"><h1>2</h1><b>Conecta</b><br/>este repositorio; Railway detecta Node</td>
+    <td align="center" width="25%"><h1>3</h1><b>Configura</b><br/>las variables de entorno</td>
+    <td align="center" width="25%"><h1>4</h1><b>Deploy</b><br/>y revisa <code>/api/health</code></td>
   </tr>
 </table>
 
+Railway usa `npm run build` y `npm start` de `package.json`. En **Variables** define:
+
+| Variable | Valor |
+|---|---|
+| `DATABASE_URL` | la inyecta el plugin de Postgres |
+| `SESSION_SECRET` | cadena larga aleatoria |
+| `ADMIN_PASSWORD` | contraseña del admin inicial (**obligatoria en producción**) |
+| `ALLOW_UNVERIFIED` | `0` |
+| `PGSSL` | `1` solo si usas el proxy público de Postgres |
+
+`npm start` ejecuta `db:init` (crea el schema y el admin si no existen) y luego arranca el servidor. El frontend se compila con `npm run build` y Express sirve `dist/`.
+
+> [!TIP]
+> Healthcheck: `/api/health`
+
 <br/>
 
-## <img src="https://api.iconify.design/solar/map-arrow-right-bold-duotone.svg?color=%238b5cf6" width="28" height="28" align="absmiddle" alt=""/> Roadmap
+## <img src="https://api.iconify.design/solar/notes-bold-duotone.svg?color=%233b82f6" width="28" height="28" align="absmiddle" alt=""/> Notas
 
-- [x] 🔊 Chat de voz por proximidad
-- [x] 🎮 Overlay flotante
-- [x] 🔑 Login con Discord + verificación RoVer
-- [x] 🐧 Instalador para Linux (`.deb`)
-- [x] 🪟 Instalador para Windows (`.exe`)
-- [x] 🍎 Instalador para macOS (`.dmg`, Intel + Apple Silicon)
-- [x] 🔄 Actualizaciones desde la app (aviso con un clic)
-
-<br/>
-
-## <img src="https://api.iconify.design/solar/history-bold-duotone.svg?color=%238b5cf6" width="28" height="28" align="absmiddle" alt=""/> Versiones
-
-Todas las versiones publicadas, con sus notas de cambio, viven en la pestaña **[Releases](https://github.com/AchitoRD/proximity-chat-releases/releases)**.
+- 🔐 `.env` contiene la cadena de conexión y el secreto de sesión; **no lo subas a git** (ya está en `.gitignore`).
+- 🔄 La base de datos compartida en el chat debería rotar su contraseña cuando termine la prueba.
+- 🚫 No hay recuperación de contraseña. La edición de perfil cubre solo los datos del expediente.
+- ♻️ `npm run db:init` es idempotente: en producción no crea el admin si falta `ADMIN_PASSWORD`.
 
 ---
 
 <p align="center">
-  <img src="https://api.iconify.design/solar/code-square-bold-duotone.svg?color=%238b5cf6" width="32" height="32" alt=""/><br/>
-  <b>Hecho con 💜 por Hyperion Studio</b><br/>
-  <sub>© Hyperion Studio — Todos los derechos reservados.</sub>
+  <img src="https://api.iconify.design/solar/city-bold-duotone.svg?color=%233b82f6" width="32" height="32" alt=""/><br/>
+  <b>Hecho con 💙 para la comunidad de Distrito Central RP</b><br/>
+  <sub>© Distrito Central RP — Todos los derechos reservados.</sub>
 </p>
